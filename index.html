@@ -3,14 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore cryptocurrency market data, global indicators and market trends."
+    />
     <title>Dashboard | Crypto Market Intelligence</title>
     <link rel="stylesheet" href="/src/css/style.css" />
   </head>
+
   <body>
     <header id="main-header"></header>
 
     <main id="main-content">
-      <h1>Dashboard</h1>
+      <section class="dashboard-heading">
+        <div>
+          <h1>Market Overview</h1>
+          <p class="page-description">
+            Cryptocurrency market intelligence and 24-hour performance.
+          </p>
+        </div>
+
+        <button id="refresh-dashboard" class="button" type="button">
+          Refresh Data
+        </button>
+      </section>
+
+      <section aria-label="Global market indicators">
+        <div id="global-metrics" class="metrics-grid" aria-live="polite">
+          <p class="muted">Loading global market data...</p>
+        </div>
+
+        <p id="global-status" class="data-status" role="status"></p>
+      </section>
+
+      <section class="market-section">
+        <div class="section-heading">
+          <h2>Market Movers</h2>
+          <p class="muted">Binance Spot USDT pairs — 24-hour price change</p>
+        </div>
+
+        <div class="market-grid">
+          <article class="card market-card">
+            <h2 class="positive">Top 10 Gainers</h2>
+
+            <div class="table-wrapper">
+              <table class="market-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Asset</th>
+                    <th scope="col">Price (USDT)</th>
+                    <th scope="col">24h Change</th>
+                  </tr>
+                </thead>
+
+                <tbody id="top-gainers">
+                  <tr>
+                    <td colspan="3">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card market-card">
+            <h2 class="negative">Top 10 Losers</h2>
+
+            <div class="table-wrapper">
+              <table class="market-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Asset</th>
+                    <th scope="col">Price (USDT)</th>
+                    <th scope="col">24h Change</th>
+                  </tr>
+                </thead>
+
+                <tbody id="top-losers">
+                  <tr>
+                    <td colspan="3">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <p id="market-status" class="data-status" role="status"></p>
+      </section>
     </main>
 
     <footer id="main-footer"></footer>

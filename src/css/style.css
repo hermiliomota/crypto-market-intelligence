@@ -322,3 +322,161 @@ h3 {
     transition: none !important;
   }
 }
+/* Dashboard */
+
+.dashboard-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.dashboard-heading .page-description {
+  margin-bottom: 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.metric-card {
+  min-width: 0;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.metric-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.metric-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+}
+
+.metric-value {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.metric-description {
+  font-size: 0.8rem;
+  margin-top: var(--space-xs);
+}
+
+.data-status {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  margin-top: var(--space-sm);
+}
+
+.market-section {
+  margin-top: var(--space-xl);
+}
+
+.section-heading {
+  margin-bottom: var(--space-md);
+}
+
+.section-heading p {
+  font-size: 0.85rem;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.market-card {
+  min-width: 0;
+}
+
+.market-card h2 {
+  margin-bottom: var(--space-md);
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.market-table th {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.market-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.market-table th:not(:first-child),
+.market-table td:not(:first-child) {
+  text-align: right;
+}
+
+.market-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.market-table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.05);
+}
+
+.asset-link {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.asset-link:hover {
+  color: var(--color-accent);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (min-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card:hover {
+    transform: none;
+  }
+}
