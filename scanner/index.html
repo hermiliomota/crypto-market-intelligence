@@ -3,14 +3,128 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover significant cryptocurrency market movements using advanced filters."
+    />
     <title>Scanner | Crypto Market Intelligence</title>
     <link rel="stylesheet" href="/src/css/style.css" />
   </head>
+
   <body>
     <header id="main-header"></header>
 
     <main id="main-content">
-      <h1>Scanner</h1>
+      <section class="dashboard-heading">
+        <div>
+          <h1>Market Scanner</h1>
+          <p class="page-description">
+            Discover significant cryptocurrency market movements.
+          </p>
+        </div>
+
+        <button id="refresh-scanner" class="button" type="button">
+          Refresh Data
+        </button>
+      </section>
+
+      <section class="card scanner-filters" aria-label="Market filters">
+        <h2>Scanner Filters</h2>
+
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="search-asset">Search Asset</label>
+            <input
+              type="search"
+              id="search-asset"
+              placeholder="BTC, ETH, SOL..."
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="minimum-change">Minimum 24h Change (%)</label>
+            <input
+              type="number"
+              id="minimum-change"
+              min="0"
+              step="0.5"
+              value="5"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="market-direction">Market Direction</label>
+            <select id="market-direction">
+              <option value="all">All Movements</option>
+              <option value="gainers">Gainers Only</option>
+              <option value="losers">Losers Only</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="minimum-volume">Minimum Volume (USDT)</label>
+            <select id="minimum-volume">
+              <option value="0">Any Volume</option>
+              <option value="100000">100K+</option>
+              <option value="1000000">1M+</option>
+              <option value="10000000">10M+</option>
+              <option value="100000000">100M+</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort-assets">Sort By</label>
+            <select id="sort-assets">
+              <option value="absolute-change">Largest Movement</option>
+              <option value="change-desc">Highest Gain</option>
+              <option value="change-asc">Largest Loss</option>
+              <option value="price-desc">Highest Price</option>
+              <option value="price-asc">Lowest Price</option>
+              <option value="volume-desc">Highest Volume</option>
+              <option value="symbol">Asset Name (A-Z)</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-actions">
+            <button id="reset-filters" class="button-secondary" type="button">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card scanner-results">
+        <div class="scanner-results-heading">
+          <h2>Scanner Results</h2>
+          <p id="results-count" class="muted" role="status">
+            Loading market data...
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="market-table scanner-table">
+            <thead>
+              <tr>
+                <th scope="col">Asset</th>
+                <th scope="col">Price (USDT)</th>
+                <th scope="col">24h Change</th>
+                <th scope="col">24h High</th>
+                <th scope="col">24h Low</th>
+                <th scope="col">Volume (USDT)</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+
+            <tbody id="scanner-results">
+              <tr>
+                <td colspan="7">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="scanner-status" class="data-status" role="status"></p>
+      </section>
     </main>
 
     <footer id="main-footer"></footer>
