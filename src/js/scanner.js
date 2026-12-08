@@ -1,6 +1,7 @@
 ﻿import { loadHeaderFooter } from "./modules/utils.mjs";
 import { getMarketTickers } from "./modules/binanceApi.mjs";
 import { DEFAULT_FILTERS, scanMarket } from "./modules/scannerService.mjs";
+import { isInWatchlist, toggleWatchlist } from "./modules/storage.mjs";
 
 const searchInput = document.querySelector("#search-asset");
 const changeInput = document.querySelector("#minimum-change");
@@ -60,12 +61,56 @@ function showMessage(message) {
   const row = document.createElement("tr");
   const cell = document.createElement("td");
 
-  cell.colSpan = 7;
+  cell.colSpan = 8;
   cell.className = "muted";
   cell.textContent = message;
 
   row.appendChild(cell);
   resultsContainer.replaceChildren(row);
+}
+
+function createWatchlistButton(symbol) {
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "favorite-button";
+
+  function updateButton() {
+    const saved = isInWatchlist(symbol);
+
+    button.textContent = saved ? "★" : "☆";
+
+    button.classList.toggle("saved", saved);
+
+    button.setAttribute("aria-pressed", String(saved));
+
+    button.setAttribute(
+      "aria-label",
+      saved ? `Remove ${symbol} from watchlist` : `Add ${symbol} to watchlist`
+    );
+
+    button.title = saved ? "Remove from Watchlist" : "Add to Watchlist";
+  }
+
+  button.addEventListener("click", () => {
+    try {
+      const saved = toggleWatchlist(symbol);
+
+      updateButton();
+
+      scannerStatus.textContent = saved
+        ? `${symbol} added to your watchlist.`
+        : `${symbol} removed from your watchlist.`;
+    } catch (error) {
+      console.error("Watchlist:", error);
+
+      scannerStatus.textContent = "Unable to update your watchlist.";
+    }
+  });
+
+  updateButton();
+
+  return button;
 }
 
 function createAssetRow(asset) {
@@ -101,6 +146,12 @@ function createAssetRow(asset) {
 
   detailsCell.appendChild(detailsLink);
 
+  const favoriteCell = document.createElement("td");
+
+  favoriteCell.className = "favorite-cell";
+
+  favoriteCell.appendChild(createWatchlistButton(asset.symbol));
+
   row.append(
     assetCell,
     priceCell,
@@ -108,7 +159,8 @@ function createAssetRow(asset) {
     highCell,
     lowCell,
     volumeCell,
-    detailsCell
+    detailsCell,
+    favoriteCell
   );
 
   return row;
@@ -192,6 +244,14 @@ sortInput.addEventListener("change", applyFilters);
 
 resetButton.addEventListener("click", resetFilters);
 refreshButton.addEventListener("click", loadMarketData);
+
+window.addEventListener("storage", applyFilters);
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    applyFilters();
+  }
+});
 
 loadHeaderFooter();
 loadMarketData();

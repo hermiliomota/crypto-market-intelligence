@@ -3,14 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Monitor your favorite cryptocurrency assets and market movements."
+    />
     <title>Watchlist | Crypto Market Intelligence</title>
     <link rel="stylesheet" href="/src/css/style.css" />
   </head>
+
   <body>
     <header id="main-header"></header>
 
     <main id="main-content">
-      <h1>Watchlist</h1>
+      <section class="dashboard-heading">
+        <div>
+          <h1>My Watchlist</h1>
+          <p class="page-description">
+            Monitor your favorite cryptocurrency assets.
+          </p>
+        </div>
+
+        <button id="refresh-watchlist" class="button" type="button">
+          Refresh Data
+        </button>
+      </section>
+
+      <section class="watchlist-metrics" aria-label="Watchlist statistics">
+        <article class="card asset-metric">
+          <h2>Tracked Assets</h2>
+          <p id="tracked-assets">0</p>
+        </article>
+
+        <article class="card asset-metric">
+          <h2>Gainers</h2>
+          <p id="watchlist-gainers" class="positive">--</p>
+        </article>
+
+        <article class="card asset-metric">
+          <h2>Losers</h2>
+          <p id="watchlist-losers" class="negative">--</p>
+        </article>
+      </section>
+
+      <p id="watchlist-status" class="data-status" role="status">
+        Loading watchlist...
+      </p>
+
+      <section id="watchlist-empty" class="card watchlist-empty" hidden>
+        <span class="empty-star" aria-hidden="true">☆</span>
+
+        <h2>Your watchlist is empty</h2>
+
+        <p class="muted">
+          Add cryptocurrency assets from the Scanner or Asset Details page.
+        </p>
+
+        <a href="/scanner/" class="button">Explore Market Scanner</a>
+      </section>
+
+      <section id="watchlist-content" class="card" hidden>
+        <div class="watchlist-heading">
+          <h2>Favorite Assets</h2>
+
+          <a href="/scanner/" class="details-link"> + Add More Assets </a>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="market-table watchlist-table">
+            <thead>
+              <tr>
+                <th scope="col">Asset</th>
+                <th scope="col">Price (USDT)</th>
+                <th scope="col">24h Change</th>
+                <th scope="col">24h High</th>
+                <th scope="col">24h Low</th>
+                <th scope="col">Volume (USDT)</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="watchlist-results"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="watchlist-note muted">
+        Favorites are stored locally in your browser. Market data is provided by
+        Binance and may change rapidly.
+      </p>
     </main>
 
     <footer id="main-footer"></footer>
