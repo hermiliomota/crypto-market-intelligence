@@ -3,14 +3,115 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore cryptocurrency prices, market statistics and historical performance."
+    />
     <title>Asset Details | Crypto Market Intelligence</title>
     <link rel="stylesheet" href="/src/css/style.css" />
   </head>
+
   <body>
     <header id="main-header"></header>
 
     <main id="main-content">
-      <h1>Asset Details</h1>
+      <a href="/scanner/" class="back-link"> &larr; Back to Scanner </a>
+
+      <section class="dashboard-heading">
+        <div>
+          <h1 id="asset-title">Asset Details</h1>
+          <p class="page-description">Binance Spot Market</p>
+        </div>
+
+        <button
+          id="watchlist-toggle"
+          class="button-secondary"
+          type="button"
+          aria-pressed="false"
+          disabled
+        >
+          ☆ Add to Watchlist
+        </button>
+      </section>
+
+      <p id="asset-status" class="data-status" role="status">
+        Loading asset data...
+      </p>
+
+      <div id="asset-content" hidden>
+        <section class="card asset-price-card">
+          <p class="muted">Current Price</p>
+
+          <h2 id="asset-price">--</h2>
+
+          <p id="asset-change">--</p>
+        </section>
+
+        <section class="asset-metrics" aria-label="Market statistics">
+          <article class="card asset-metric">
+            <h2>24h High</h2>
+            <p id="asset-high">--</p>
+          </article>
+
+          <article class="card asset-metric">
+            <h2>24h Low</h2>
+            <p id="asset-low">--</p>
+          </article>
+
+          <article class="card asset-metric">
+            <h2>24h Volume</h2>
+            <p id="asset-volume">--</p>
+          </article>
+
+          <article class="card asset-metric">
+            <h2>24h Price Change</h2>
+            <p id="asset-price-change">--</p>
+          </article>
+        </section>
+
+        <section class="card historical-chart">
+          <div class="chart-heading">
+            <h2>Historical Price</h2>
+
+            <div class="chart-periods" aria-label="Chart time range">
+              <button type="button" data-period="24h" aria-pressed="false">
+                24H
+              </button>
+
+              <button type="button" data-period="7d" aria-pressed="true">
+                7D
+              </button>
+
+              <button type="button" data-period="30d" aria-pressed="false">
+                30D
+              </button>
+
+              <button type="button" data-period="90d" aria-pressed="false">
+                90D
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas
+              id="price-chart"
+              role="img"
+              aria-label="Historical cryptocurrency closing prices in USDT"
+              aria-describedby="chart-summary"
+            >
+              Historical price chart.
+            </canvas>
+          </div>
+
+          <p id="chart-status" class="data-status" role="status"></p>
+
+          <p id="chart-summary" class="muted" aria-live="polite"></p>
+
+          <p class="muted">
+            Source: Binance | Historical closing prices | USDT
+          </p>
+        </section>
+      </div>
     </main>
 
     <footer id="main-footer"></footer>

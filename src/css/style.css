@@ -596,3 +596,134 @@ h3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* Asset Details */
+
+[hidden] {
+  display: none !important;
+}
+
+.back-link {
+  display: inline-block;
+  color: #38bdf8;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.asset-price-card {
+  margin-bottom: 24px;
+}
+
+.asset-price-card h2 {
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-family: "Roboto Mono", monospace;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.asset-price-card #asset-change {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.asset-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.asset-metric {
+  min-width: 0;
+}
+
+.asset-metric h2 {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.asset-metric p {
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.historical-chart {
+  min-width: 0;
+  margin-bottom: 24px;
+}
+
+.chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chart-periods button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #263449;
+  border-radius: 6px;
+  background: #0b1120;
+  color: #94a3b8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-periods button:hover {
+  border-color: #38bdf8;
+}
+
+.chart-periods button.active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0b1120;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+}
+
+#price-chart {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+#chart-summary {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin: 16px 0;
+}
+
+#watchlist-toggle.saved {
+  color: #eab308;
+  border-color: #eab308;
+}
+
+@media (min-width: 900px) {
+  .asset-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #price-chart {
+    height: 400px;
+  }
+}
