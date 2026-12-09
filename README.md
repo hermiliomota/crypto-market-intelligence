@@ -1,142 +1,84 @@
 # Crypto Market Intelligence
 
-## Project Overview
+## Overview
 
-Crypto Market Intelligence is a cryptocurrency market analysis web application developed for the WDD 330 - Web Frontend Development II course at BYU-Idaho.
+Crypto Market Intelligence is a cryptocurrency market analysis web application developed as an individual final project for the WDD 330 - Web Frontend Development II course at Brigham Young University-Idaho.
 
-The application provides global cryptocurrency market indicators, advanced market scanning, individual asset analysis, historical price visualization, and a personalized watchlist using data from external APIs.
+The application provides market indicators, cryptocurrency screening, historical price analysis, and personalized watchlists using external market data.
 
 ## Project Links
 
 - Live Website: https://crypto-market-intelligence-master.netlify.app/
-- GitHub Repository: https://github.com/hermiliomota/crypto-market-intelligence
-- Project Management: https://trello.com/b/FHEZE1nY
+- GitHub: https://github.com/hermiliomota/crypto-market-intelligence
+- Trello: https://trello.com/b/FHEZE1nY
 
-## Application Pages
+## Features
 
-| Page          | Description                                               |
-| ------------- | --------------------------------------------------------- |
-| Dashboard     | Global market indicators and top cryptocurrency movers    |
-| Scanner       | Advanced market filtering, searching, and sorting         |
-| Asset Details | Individual asset statistics and historical price charts   |
-| Watchlist     | Personalized collection of favorite cryptocurrency assets |
+### Dashboard
 
-## Technologies
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- ES Modules
-- HTML Canvas API
-- Web Storage API (localStorage)
-- Fetch API
-- Vite
-- ESLint
-- Prettier
-- Git and GitHub
-- Netlify
-
-## External APIs
-
-### Binance Spot API
-
-- Cryptocurrency prices
-- 24-hour price changes
-- Trading volume
-- Trading pair information
-- Daily high and low prices
-- Historical candlestick data
-
-### CoinGecko API
-
-- Global market capitalization
-- Global trading volume
+- Global market capitalization and trading volume
 - Bitcoin market dominance
 - Active cryptocurrencies
-
-## Implemented Features - Week 05
-
-- Modular project architecture
-- Responsive navigation
-- Shared dynamic header and footer
-- Dark financial dashboard interface
-- Binance and CoinGecko API integration
-- Global market indicators
-- Top 10 cryptocurrency gainers
-- Top 10 cryptocurrency losers
-- Manual data refresh
-- Independent API error handling
-- Development and production proxy configuration
-
-## Implemented Features - Week 06
+- Top 10 gainers and losers
 
 ### Market Scanner
 
-- Absolute 24-hour price movement filtering
 - Custom percentage change thresholds
-- Gainers and losers filtering
-- Minimum trading volume filtering
-- Combined market filters
-- Asset symbol search
-- Sorting by price, percentage change, volume, and symbol
-- Manual market data refresh
-- Empty results handling
+- Market direction and trading volume filters
+- Cryptocurrency search and sorting
 - Navigation to individual asset details
 
 ### Asset Details
 
-- Dynamic asset selection using URL parameters
-- Current cryptocurrency price
-- Signed 24-hour percentage change
-- Daily high and low prices
-- Trading volume
-- Absolute price change
-- Invalid trading pair handling
-- Watchlist integration
+- Current price and 24-hour market statistics
+- Historical price charts using HTML Canvas
+- Selectable periods: 24H, 7D, 30D, and 90D
 
-### Historical Price Charts
+### Watchlist
 
-- Historical market data from Binance
-- Native HTML Canvas chart rendering
-- Selectable time ranges: 24H, 7D, 30D, and 90D
-- Responsive chart visualization
-- Historical closing prices
-- UTC time labels
-- Textual chart summary
-- Historical data error handling
+- Add and remove favorite cryptocurrencies
+- Persistent storage using localStorage
+- Market statistics and duplicate prevention
 
-### Personal Watchlist
+### User Preferences
 
-- Add and remove favorite assets
-- Scanner and Asset Details integration
-- Persistent browser storage
-- Duplicate prevention
-- Current market prices and statistics
-- Tracked assets counter
-- Gainers and losers counters
-- Manual market data refresh
-- Synchronization between application pages
-- Empty watchlist handling
-- Favorite preservation during API failures
+- Configurable automatic refresh intervals
+- Persistent scanner threshold and sorting preferences
+- Background tab refresh suspension
+- Responsive settings dialog
+
+## Technologies
+
+- HTML5 and CSS3
+- Vanilla JavaScript and ES Modules
+- Fetch API and JSON
+- HTML Canvas API
+- Web Storage API
+- Vite, ESLint, and Prettier
+- Git, GitHub, and Netlify
+
+## External APIs
+
+| API              | Purpose                                                       |
+| ---------------- | ------------------------------------------------------------- |
+| Binance Spot API | Prices, trading pairs, market statistics, and historical data |
+| CoinGecko API    | Global market capitalization, volume, and market dominance    |
 
 ## Project Architecture
 
-The application uses a modular architecture to separate user interface logic, API communication, data processing, chart rendering, and persistent storage.
-
-### Main JavaScript Modules
-
-| Module             | Responsibility                                   |
-| ------------------ | ------------------------------------------------ |
-| binanceApi.mjs     | Binance API communication and data normalization |
-| coinGeckoApi.mjs   | Global cryptocurrency market data                |
-| scannerService.mjs | Market filtering and sorting                     |
-| chartService.mjs   | Historical chart rendering                       |
-| storage.mjs        | Persistent watchlist management                  |
-| utils.mjs          | Shared layout and navigation utilities           |
+| Module             | Responsibility               |
+| ------------------ | ---------------------------- |
+| binanceApi.mjs     | Binance API integration      |
+| coinGeckoApi.mjs   | Global market data           |
+| scannerService.mjs | Filtering and sorting        |
+| chartService.mjs   | Historical chart rendering   |
+| storage.mjs        | Watchlist persistence        |
+| preferences.mjs    | User preferences             |
+| preferencesUI.mjs  | Settings interface           |
+| refreshService.mjs | Automatic data refresh       |
+| utils.mjs          | Shared layout and navigation |
 
 ## Local Installation
-
-Clone the repository:
 
 ```bash
 git clone https://github.com/hermiliomota/crypto-market-intelligence.git
@@ -145,71 +87,69 @@ npm install
 npm run dev
 ```
 
-Open the local development URL displayed in the terminal.
-
 ## Development Commands
 
-| Command              | Description               |
-| -------------------- | ------------------------- |
-| npm run dev          | Start development server  |
-| npm run build        | Generate production build |
-| npm run lint         | Check JavaScript code     |
-| npm run format       | Format project files      |
-| npm run format:check | Check project formatting  |
+| Command        | Description               |
+| -------------- | ------------------------- |
+| npm run dev    | Start development server  |
+| npm run build  | Generate production build |
+| npm run lint   | Validate JavaScript       |
+| npm run format | Format project files      |
 
 ## Testing and Validation
 
-The application has been tested locally and in the Netlify production environment.
+The application was tested locally and in the Netlify production environment.
 
-### Week 06 Validation
+| Feature                  | Local | Production |
+| ------------------------ | ----: | ---------: |
+| Asset Details and Charts |    18 |         10 |
+| Watchlist                |    19 |         12 |
+| Preferences and Refresh  |    20 |         12 |
+| Total                    |    57 |         34 |
 
-- Scanner filtering and sorting tests
-- Independent JavaScript scanner service tests
-- 18 local Asset Details and Historical Chart checks
-- 10 production Asset Details and Historical Chart checks
-- 19 local Watchlist checks
-- 12 production Watchlist checks
-- ESLint validation
-- Successful production builds
-- Responsive layout testing
-- Browser storage persistence testing
-- API error handling tests
+Final validation: December 9, 2026.
+
+- 91 recorded manual functional checks passed.
+- ESLint passed.
+- Production build passed.
+- 20 modules transformed.
+- All four application pages compiled successfully.
+- Build time: 230 ms.
+
+## Development Progress
+
+| Week | Deliverables                                                      |
+| ---- | ----------------------------------------------------------------- |
+| W05  | Project foundation, shared layout, API integration, and dashboard |
+| W06  | Scanner, search, sorting, asset details, charts, and watchlist    |
+| W07  | User preferences, automatic refresh, testing, and documentation   |
+
+The application has reached its final academic development scope and is deployed on Netlify.
 
 ## Known Limitations
 
 - Market data depends on external API availability.
-- API rate limits and regional restrictions may affect data access.
-- Historical data availability depends on the asset listing date.
-- The latest historical candle may still be forming.
-- Favorites are stored locally in the current browser.
-- Watchlists are not synchronized across different devices.
-- Scanner search uses trading symbols and base asset identifiers rather than full cryptocurrency names.
-- Intermittent API connectivity issues may require a manual refresh.
+- Preferences and watchlists are stored locally.
+- Search is based on trading symbols and base asset identifiers.
+- Market data is periodically refreshed rather than streamed.
+- A comprehensive accessibility audit remains a future improvement.
 
-## Planned Features - Week 07
+## Future Improvements
 
-- User preferences and refresh settings
-- Improved loading and error states
-- Final responsive design and accessibility review
-- Additional calculation and persistence testing
-- Final production deployment validation
-- Final project documentation and submission
-
-## Project Status
-
-Week 05: Completed.
-
-Week 06: All five planned features implemented and functionally tested.
-
-Week 07: Planned.
+- Enhanced loading and error recovery states
+- Additional automated tests
+- Cross-device synchronization
+- Expanded cryptocurrency search
 
 ## Academic Information
+
+**Student:** Hermilio dos Santos Mota
 
 **Institution:** Brigham Young University-Idaho
 
 **Course:** WDD 330 - Web Frontend Development II
 
-**Project:** Individual Final Project
+**Project:** Individual Final Project - 2026
 
 ## Disclaimer
 
