@@ -1,6 +1,7 @@
 ﻿import { loadHeaderFooter } from "./modules/utils.mjs";
 import { getMarketTickers } from "./modules/binanceApi.mjs";
 import { getWatchlist, removeFromWatchlist } from "./modules/storage.mjs";
+import { initializeAutoRefresh } from "./modules/refreshService.mjs";
 
 const resultsContainer = document.querySelector("#watchlist-results");
 const watchlistStatus = document.querySelector("#watchlist-status");
@@ -245,3 +246,5 @@ window.addEventListener("pageshow", (event) => {
 
 loadHeaderFooter();
 loadWatchlist();
+
+initializeAutoRefresh(loadWatchlist);

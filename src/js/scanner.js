@@ -2,6 +2,8 @@
 import { getMarketTickers } from "./modules/binanceApi.mjs";
 import { DEFAULT_FILTERS, scanMarket } from "./modules/scannerService.mjs";
 import { isInWatchlist, toggleWatchlist } from "./modules/storage.mjs";
+import { getPreferences } from "./modules/preferences.mjs";
+import { initializeAutoRefresh } from "./modules/refreshService.mjs";
 
 const searchInput = document.querySelector("#search-asset");
 const changeInput = document.querySelector("#minimum-change");
@@ -192,16 +194,24 @@ function applyFilters() {
 }
 
 function resetFilters() {
+  const preferences = getPreferences();
+
   searchInput.value = DEFAULT_FILTERS.search;
-  changeInput.value = DEFAULT_FILTERS.minimumChange;
+
+  changeInput.value = preferences.minimumChange;
+
   directionInput.value = DEFAULT_FILTERS.direction;
+
   volumeInput.value = DEFAULT_FILTERS.minimumVolume;
-  sortInput.value = DEFAULT_FILTERS.sortBy;
+
+  sortInput.value = preferences.sortBy;
 
   applyFilters();
 }
 
 async function loadMarketData() {
+  if (refreshButton.disabled) return;
+
   refreshButton.disabled = true;
   refreshButton.textContent = "Updating...";
 
@@ -253,5 +263,27 @@ window.addEventListener("pageshow", (event) => {
   }
 });
 
+window.addEventListener("preferenceschange", (event) => {
+  changeInput.value = event.detail.minimumChange;
+  sortInput.value = event.detail.sortBy;
+
+  applyFilters();
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "crypto-market-preferences" || event.key === null) {
+    const preferences = getPreferences();
+
+    changeInput.value = preferences.minimumChange;
+    sortInput.value = preferences.sortBy;
+
+    applyFilters();
+  }
+});
+
 loadHeaderFooter();
+
+resetFilters();
 loadMarketData();
+
+initializeAutoRefresh(loadMarketData);

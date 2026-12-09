@@ -1,6 +1,7 @@
 ﻿import { loadHeaderFooter } from "./modules/utils.mjs";
 import { getMarketTickers } from "./modules/binanceApi.mjs";
 import { getGlobalMarketData } from "./modules/coinGeckoApi.mjs";
+import { initializeAutoRefresh } from "./modules/refreshService.mjs";
 
 const metricsContainer = document.querySelector("#global-metrics");
 const gainersContainer = document.querySelector("#top-gainers");
@@ -201,6 +202,8 @@ async function loadMarketMovers() {
 }
 
 async function loadDashboard() {
+  if (refreshButton.disabled) return;
+
   refreshButton.disabled = true;
   refreshButton.textContent = "Updating...";
 
@@ -216,3 +219,5 @@ refreshButton.addEventListener("click", loadDashboard);
 
 loadHeaderFooter();
 loadDashboard();
+
+initializeAutoRefresh(loadDashboard);

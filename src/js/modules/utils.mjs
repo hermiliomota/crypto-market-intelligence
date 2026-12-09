@@ -1,3 +1,4 @@
+import { initializePreferencesUI } from "./preferencesUI.mjs";
 async function loadPartial(selector, path) {
   const element = document.querySelector(selector);
 
@@ -79,4 +80,5 @@ export async function loadHeaderFooter() {
   setActiveNavigation();
   initializeMobileMenu();
   setCurrentYear();
+  initializePreferencesUI();
 }
